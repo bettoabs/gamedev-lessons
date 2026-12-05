@@ -15,6 +15,8 @@ build dies at the copy step. Switching 64-bit → 32-bit only helps if *that* fo
    and which contain `WindowsPlayer.exe`.
 2. Real fix: Unity Hub → Installs → your version → ⚙ → Add modules → Windows Build Support.
    If it's already ticked, remove it and add it again. Check your antivirus's quarantine list.
+   If repairing keeps failing, installing a newer Unity version (with Windows Build Support) and
+   opening the project in it also works: each install has its own player files.
 3. Stop-gap: build with a target/options combination whose folder *is* complete
    (e.g. a 32-bit Development build if only `win32_player_development_mono` is whole).
 
