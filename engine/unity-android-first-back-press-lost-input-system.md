@@ -19,4 +19,8 @@ if (pressed) OnBack();
 3. Test it on a device right after a fresh launch: `adb shell am force-stop <app>`, launch it, then
    `adb shell input keyevent KEYCODE_BACK`. Check the screen with `adb exec-out screencap -p > shot.png`.
 
+**The catch (seen in Unity 6000.6, 2026-12-22):** Unity calls "Both" unsupported on Android. Each Editor session's first Android build
+stops at a dialog ("Unsupported Input Handling on Android": Ignore / Cancel Build). A build started from a script then
+hangs with no message. If builds must run unattended, keep the Input System alone and accept the lost first press.
+
 **Common mistake:** testing Back only after already pressing some keys, or only in the Editor, where the bug never shows.
