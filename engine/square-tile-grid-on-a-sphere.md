@@ -9,10 +9,11 @@ question is new: "which tile is at x, y when I count on from this grid?"
 **Fix / pattern:**
 1. Give each grid three whole-number axes: out, east, north (`north = east x out` keeps every grid the same way round).
    Tile middles sit at odd numbers on a cube from -N to N, so folding over a seam is exact.
-2. Radius: unfold the neighbouring grid as if both were one flat sheet. It is the same in both directions. The diagonal
-   part at the 8 corner points doesn't exist.
+2. Radius: unfold the neighbouring grid as if both were one flat sheet. The diagonal part at
+   the 8 corner points doesn't exist.
 3. Walking straight: after each step, find the direction that leads back and take the opposite.
-4. Drawing: `normalize(out + east*tan(a) + north*tan(b))` with a and b from -45 to 45 degrees.
+4. Drawing: use a conformal cube map (Rancic 1996), which keeps tiles square and lets sizes change. The simpler
+   `tan` spacing keeps sizes even but slants most tiles, up to 30 degrees. Cover the 8 tips with scenery.
 5. Bend flat road pieces vertex by vertex. Keep buildings straight, on a block that fills the gap below the corners.
 6. Turn the camera with one rotation, not latitude and longitude, or it gets stuck at the poles. Let the sun follow it.
 
