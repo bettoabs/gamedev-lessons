@@ -3,11 +3,11 @@
 **Context:** a grid game with footprints and square radiuses should work on a small planet.
 
 **The insight:** use six N x N grids, one per side of a cube, but keep storing tiles as plain `(x, y)`: put the grids side
-by side, so grid g has x from `g*N` to `g*N + N-1`. Footprints that stay on one grid then need no changes. Only one
+by side, so grid g has x from `g*N` to `g*N + N-1`. Footprints on one grid need no changes. Only one
 question is new: "which tile is at x, y when I count on from this grid?"
 
 **Fix / pattern:**
-1. Give each grid three whole-number axes: out, east, north (`north = east x out` keeps every grid the same way round).
+1. Give each grid three whole-number axes: out, east, north (`north = east x out`).
    Tile middles sit at odd numbers on a cube from -N to N, so folding over a seam is exact.
 2. Radius: unfold the neighbouring grid as if both were one flat sheet. The diagonal part at
    the 8 corner points doesn't exist.
